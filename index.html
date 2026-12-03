@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>ScanView 3D | Burger Demo</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ef; color: #202020; font-family: system-ui, Arial, sans-serif; }
+    main { max-width: 620px; margin: auto; padding: 18px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .brand { font-weight:800; letter-spacing:.04em; }
+    .tag { font-size:12px; background:#e8e1d5; border-radius:99px; padding:7px 10px; }
+    .card { background:white; border-radius:22px; padding:18px; margin-top:18px; box-shadow:0 8px 28px #0000000d; }
+    h1 { font-size:28px; margin:8px 0 4px; }
+    .muted { color:#666; line-height:1.5; }
+    model-viewer { width:100%; height:340px; background:linear-gradient(140deg,#fff8ec,#f0e8dc); border-radius:16px; }
+    .price { font-size:24px; font-weight:800; margin:12px 0; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    button, .button { border:0; border-radius:12px; padding:13px 16px; font-weight:700; font-size:15px; text-decoration:none; cursor:pointer; }
+    .primary { background:#1d1d1d; color:white; }
+    .secondary { background:#eee9e1; color:#222; }
+    .note { font-size:12px; color:#777; margin-top:12px; }
+    .pill { display:inline-block; background:#f1eee8; border-radius:99px; padding:6px 10px; font-size:12px; margin:3px 4px 0 0; }
+    footer { text-align:center; color:#777; font-size:12px; padding:20px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">SCANVIEW 3D</div>
+    <div class="tag">AR MENU DEMO</div>
+  </header>
+
+  <section class="card">
+    <div class="muted">DEMO CAFE · SIGNATURE MENU</div>
+    <h1>Classic Burger</h1>
+    <div class="muted">Explore this sample burger in 3D, then place it in your space using AR on a compatible Android phone.</div>
+
+    <model-viewer
+      src="./burger.glb"
+      alt="A 3D model of a classic burger"
+      ar
+      ar-modes="scene-viewer webxr"
+      camera-controls
+      auto-rotate
+      shadow-intensity="1"
+      exposure="1"
+      environment-image="neutral"
+      loading="eager"
+      reveal="auto"
+      style="--poster-color: transparent;">
+      <button slot="ar-button" class="primary" style="position:absolute;bottom:16px;right:16px;">
+        View in your space
+      </button>
+      <div slot="poster" style="padding:24px;text-align:center;">Loading 3D burger…</div>
+    </model-viewer>
+
+    <div class="price">Rs. 850</div>
+    <div class="muted">Beef patty · cheese · lettuce · tomato · house sauce</div>
+    <div>
+      <span class="pill">Sample menu item</span>
+      <span class="pill">3D preview</span>
+      <span class="pill">AR on supported phones</span>
+    </div>
+    <div class="actions">
+      <button class="secondary" onclick="document.querySelector('model-viewer').resetCamera()">Reset 3D view</button>
+      <button class="primary" onclick="alert('Demo only: please place your order with the cafe staff.')">Order at counter</button>
+    </div>
+    <div class="note">This is a prototype. The model is illustrative and may not exactly match a restaurant's served burger. AR requires a compatible Android device and Google Play Services for AR.</div>
+  </section>
+
+  <footer>Powered by ScanView 3D · Demo experience</footer>
+</main>
+</body>
+</html>
